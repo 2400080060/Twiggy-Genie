@@ -43,7 +43,7 @@ The smoke run uses a real MCP SDK client and a fresh token. It completes an orde
 
 - ETA uses preparation time plus haversine travel time at 20 km/h from the mean coordinates of restaurants in the user's city. A city centre proxy is used when the token has no address.
 - Order status advances deterministically every 45 seconds. Cancellation is permitted before PREPARING.
-- No live deployment URL is configured. The API cannot prove a human confirmed an MCP order; it validates a fresh, user-bound preview token.
+- Live deployment: [Twiggy Genie on Vercel](https://twiggy-genie-phi-rust.vercel.app). See [`docs/STATUS.md`](docs/STATUS.md) for tested features and known limits. The API cannot prove a human confirmed an MCP order; it validates a fresh, user-bound preview token.
 - AI chat uses Groq only (`GROQ_API_KEY`, with optional `GROQ_MODEL` and `GROQ_BASE_URL`). The app reads these from `.env/api_key.md` locally; without a Groq key, commerce REST and MCP remain usable.
 - Voice input supports en-IN and hi-IN where the browser supports Web Speech. It fills the composer and still needs a send tap; spoken replies are optional.
 - The cart shows three recent orders and the order preview includes a rule-by-rule safety receipt. Connect assistant details are available from the profile panel.
@@ -52,6 +52,10 @@ The smoke run uses a real MCP SDK client and a fresh token. It completes an orde
 
 The live Vercel app is at [https://twiggy-genie-phi-rust.vercel.app](https://twiggy-genie-phi-rust.vercel.app). Deployment configuration and verification details are in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 Project setup lessons are collected in [`docs/LEARNINGS.md`](docs/LEARNINGS.md).
+
+## AI usage log
+
+Groq is used for chat tool selection and natural-language replies. The model receives the available MCP tool schemas, except `place_order`; the host validates previews and handles explicit confirmation. Chat uses the authenticated same-service MCP endpoint. See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the active model and provider limits.
 
 ## Submission summary
 

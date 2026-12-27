@@ -1,5 +1,19 @@
 # Architecture
 
+## Service diagram
+
+```mermaid
+flowchart LR
+  Browser[Browser UI] -->|same-origin REST / SSE| API[FastAPI service]
+  MCPClient[Authenticated MCP client] -->|Bearer token| MCP[/MCP endpoint/]
+  API --> Chat[Groq chat/tool selection]
+  Chat -->|MCP_URL + user's token| MCP
+  API --> Service[Shared commerce rules]
+  MCP --> Service
+  Service --> DB[(Neon PostgreSQL in production)]
+  Service --> Data[Supplied restaurant and dish dataset]
+```
+
 ## Components
 
 - `main.py`: one FastAPI app; auth, profiles, REST, SSE chat, static UI, health, and final `/mcp` mount.
@@ -27,6 +41,20 @@
 - Over-budget preview IDs are withheld until a second acknowledgement. The Genie host strips the acknowledgement argument from ordinary model tool calls.
 - Over MCP, the service cannot establish that a human physically spoke the confirmation; direct MCP clients can call `place_order` after a valid preview.
 
+## Data model
+
+- `User` owns a profile, hashed API tokens, cart rows, orders, and chat conversations.
+- `Restaurant` owns many `Dish` rows. The supplied dataset seeds these tables on startup when empty.
+- `CartItem` is scoped to a user and restaurant; `Order` and its items keep the user, restaurant, quantity, and server-calculated price snapshot.
+- `Conversation` stores bounded chat history and host-only preview state, including the cart digest and short-lived confirmation reference.
+
+## Trade-offs
+
+- One FastAPI deployment keeps UI, REST, chat, and MCP same-origin and shares one set of server-side commerce rules. It couples their scaling and release cadence.
+- PostgreSQL is used in production for persistent multi-user state; SQLite stays as a simple local default.
+- Chat asks Groq to choose tools, while Python/MCP performs all data access and safety checks. This adds a network round trip but keeps prices, ownership, and confirmation checks out of model control.
+- Restaurant availability and pricing come from the supplied static dataset, so the app simulates ordering and does not connect to restaurant systems.
+
 ## Deployment
 
-The Dockerfile listens on `$PORT`. Cloud Run deployment and a live database were not attempted because cloud credentials and a reachable Docker Linux engine are not configured in this workspace.
+Production is deployed as one FastAPI service on Vercel, with Neon PostgreSQL and a sensitive Groq key configured in Vercel. See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for live verification and deployment details.
