@@ -6,3 +6,6 @@ __pycache__/
 *.db
 evals/*results*.jsonl
 evals/*groq*.jsonl
+
+.vercel
+.env*
