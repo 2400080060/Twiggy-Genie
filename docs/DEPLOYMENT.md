@@ -10,4 +10,17 @@
 
 Vercel project `twiggy-genie` (`prj_lCBoFZDYREASYm2hR1R79RIXp7hP`) is connected to the GitHub repository and locally linked. Production `GROQ_API_KEY` is configured as a sensitive Vercel variable; its value was not displayed or decrypted. The Neon integration is connected and supplies `DATABASE_URL` and supporting PostgreSQL variables to production, preview, and development. A local connection test using the integration environment completed `SELECT 1` successfully. No application deployment URL or deployment timestamp exists. The app is one FastAPI service with same-origin frontend, REST, chat, and MCP routes.
 
-Before deployment, verify the Vercel Python build/runtime and route handling, then confirm MCP streaming and database initialization in the deployed runtime. Confirm Hobby plan limits in the dashboard. Do not put secret values in source or Git, and do not place a real restaurant order during verification.
+## Verified production deployment
+
+- GitHub repository: https://github.com/2400080060/Twiggy-Genie
+- Branch and deployed commit: `main`, `908ce6a413e44f47d8c0ccc324b977b5e0cfcf47ec1877d9a6896b7598a2154b`
+- Production URL: https://twiggy-genie-phi-rust.vercel.app
+- Deployment created: 2026-12-27 16:45:22 UTC
+- Vercel deployment ID: `dpl_4Ljg5R2HUXY4zFvf5KmxactnDZcn`
+- Neon PostgreSQL connection: verified with `SELECT 1`; production signup, login, and restaurant search also succeeded.
+- `/healthz` and `/` returned 200. Unauthenticated `/mcp` returned 401. Authenticated MCP initialization and discovery returned all eight commerce tools.
+- Production startup log confirmed Groq model `llama-3.3-70b-versatile` without logging credentials.
+- Live checks passed: signup/login, authenticated Pune search, invalid Bearer rejection, cross-user order isolation, over-budget preview without initial confirmation, explicit acknowledgement, hard maximum enforcement, and single-use placement.
+- `scripts/smoke.py` passed MCP discovery, budget cap, required-argument order lifecycle, REST auth, and user isolation before stopping at the external Host spoof check. Vercel ingress returned 404 for that spoofed host before the app; an invalid Bearer request on the real public host returned the expected 401.
+
+Project deployment protection is enabled for per-deployment aliases; use the public project domain above for normal access. No real restaurant order was placed; the order-flow checks use the app's simulated lifecycle.

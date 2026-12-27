@@ -1,7 +1,7 @@
 # Remaining setup blockers
 
-- Vercel CLI and MCP are authenticated. Project `twiggy-genie` is linked locally and connected to the GitHub repository. Neon is provisioned and its `DATABASE_URL` was verified with a successful `SELECT 1`; the app is not yet deployed and has no deployment URL.
+- No deployment blocker remains. The live production app is https://twiggy-genie-phi-rust.vercel.app and Neon is connected.
 - The Vercel plugin installer cannot inspect Codex plugins. The documented standalone skills fallback was blocked by critical security audit findings, and no audit bypass was used.
-- The remaining deployment blocker is verifying the Vercel Python build/runtime and app routes. Neon integration has already supplied database variables to production, preview, and development.
+- The Vercel-wide smoke script's external Host spoof case receives 404 at the Vercel ingress; invalid Bearer requests on the actual public app domain correctly receive 401. This does not block ordinary app routes.
 - Production `GROQ_API_KEY` is configured as a Vercel Secret. The local API key file stays untracked.
 - Earlier full Groq evaluation was rate-limited; see `EVALS.md`.

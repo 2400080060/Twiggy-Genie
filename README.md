@@ -50,10 +50,10 @@ The smoke run uses a real MCP SDK client and a fresh token. It completes an orde
 
 ## Deployment
 
-Cloud Run deployment instructions and verified status are in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). No production URL is claimed until the service is deployed and live checks pass.
+The live Vercel app is at [https://twiggy-genie-phi-rust.vercel.app](https://twiggy-genie-phi-rust.vercel.app). Deployment configuration and verification details are in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
 ## Submission summary
 
 Twiggy Genie is a single FastAPI service backed by the supplied restaurant and dish data.
 The server owns user restrictions, prices, carts, and order confirmation checks.
-The MCP endpoint exposes authenticated commerce tools; hosted deployment still needs platform credentials.
+The MCP endpoint exposes authenticated commerce tools; production uses Vercel and Neon PostgreSQL.
