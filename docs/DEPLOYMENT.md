@@ -8,7 +8,7 @@
 
 ## Project deployment
 
-Vercel project `twiggy-genie` (`prj_lCBoFZDYREASYm2hR1R79RIXp7hP`) is connected to the GitHub repository and locally linked. Production `GROQ_API_KEY` is configured as a sensitive Vercel variable; its value was not displayed or decrypted. The Neon integration is connected and supplies `DATABASE_URL` and supporting PostgreSQL variables to production, preview, and development. A local connection test using the integration environment completed `SELECT 1` successfully. No application deployment URL or deployment timestamp exists. The app is one FastAPI service with same-origin frontend, REST, chat, and MCP routes.
+Vercel project `twiggy-genie` (`prj_lCBoFZDYREASYm2hR1R79RIXp7hP`) is connected to the GitHub repository and locally linked. Production `GROQ_API_KEY` is configured as a sensitive Vercel variable; its value was not displayed or decrypted. Production `MCP_URL` points chat to the public same-service `/mcp` route. The Neon integration supplies `DATABASE_URL` and supporting PostgreSQL variables to production, preview, and development. A local connection test completed `SELECT 1` successfully. The app is one FastAPI service with same-origin frontend, REST, chat, and MCP routes.
 
 ## Verified production deployment
 
@@ -19,8 +19,9 @@ Vercel project `twiggy-genie` (`prj_lCBoFZDYREASYm2hR1R79RIXp7hP`) is connected 
 - Vercel deployment ID: `dpl_4Ljg5R2HUXY4zFvf5KmxactnDZcn`
 - Neon PostgreSQL connection: verified with `SELECT 1`; production signup, login, and restaurant search also succeeded.
 - `/healthz` and `/` returned 200. Unauthenticated `/mcp` returned 401. Authenticated MCP initialization and discovery returned all eight commerce tools.
-- Production startup log confirmed Groq model `llama-3.3-70b-versatile` without logging credentials.
+- Production startup log confirms Groq model `openai/gpt-oss-120b` without logging credentials. The previous `llama-3.3-70b-versatile` model returned 404 after retirement; production `GROQ_MODEL` now selects the supported tool-use replacement.
 - Live checks passed: signup/login, authenticated Pune search, invalid Bearer rejection, cross-user order isolation, over-budget preview without initial confirmation, explicit acknowledgement, hard maximum enforcement, and single-use placement.
 - `scripts/smoke.py` passed MCP discovery, budget cap, required-argument order lifecycle, REST auth, and user isolation before stopping at the external Host spoof check. Vercel ingress returned 404 for that spoofed host before the app; an invalid Bearer request on the real public host returned the expected 401.
+- Live Groq chat successfully ran search, cart, and preview tools. During repeated checks Groq also returned transient 429 responses; retries are capped at five seconds per attempt.
 
 Project deployment protection is enabled for per-deployment aliases; use the public project domain above for normal access. No real restaurant order was placed; the order-flow checks use the app's simulated lifecycle.

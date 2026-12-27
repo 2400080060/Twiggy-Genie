@@ -170,8 +170,8 @@ async def _events(user: User, token: str, message: str, conversation_id: str | N
                                         response = await provider_http.post(f"{GROQ_BASE_URL.rstrip('/')}/chat/completions", headers={"Authorization": f"Bearer {groq_key}"}, json={"model": GROQ_MODEL, "messages": groq_messages, "tools": groq_tools, "tool_choice": "auto"})
                                     if response.status_code == 429 or response.status_code >= 500:
                                         retry_after = response.headers.get("retry-after")
-                                        try: delay = min(60.0, max(0.5, float(retry_after))) if retry_after else min(8.0, 1.0 * (2 ** attempt))
-                                        except ValueError: delay = min(8.0, 1.0 * (2 ** attempt))
+                                        try: delay = min(5.0, max(0.5, float(retry_after))) if retry_after else min(5.0, 1.0 * (2 ** attempt))
+                                        except ValueError: delay = min(5.0, 1.0 * (2 ** attempt))
                                         if attempt < 2:
                                             logger.warning("Groq returned transient HTTP %s; retry %s/2", response.status_code, attempt + 1)
                                             await asyncio.sleep(delay)
