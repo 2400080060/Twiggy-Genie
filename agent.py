@@ -239,6 +239,7 @@ async def events(user: User, token: str, message: str, conversation_id: str | No
     try:
         async for item in _events(user, token, message, conversation_id):
             yield item
-    except Exception:
+    except Exception as exc:
+        logger.exception("Chat request failed; error_type=%s", type(exc).__name__)
         yield f"event: reply\ndata: {json.dumps({'text': 'Genie is unavailable right now. Your cart is still saved; please try again shortly.'})}\n\n"
         yield "event: done\ndata: {}\n\n"
