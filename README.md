@@ -51,6 +51,7 @@ The smoke run uses a real MCP SDK client and a fresh token. It completes an orde
 ## Deployment
 
 The live Vercel app is at [https://twiggy-genie-phi-rust.vercel.app](https://twiggy-genie-phi-rust.vercel.app). Deployment configuration and verification details are in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
+Project setup lessons are collected in [`docs/LEARNINGS.md`](docs/LEARNINGS.md).
 
 ## Submission summary
 
