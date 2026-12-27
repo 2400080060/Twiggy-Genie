@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173b2a"><title>Twiggy Genie · food, figured out</title>
+  <link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/l3.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/" aria-label="Twiggy Genie home"><span class="brand-mark">t.</span><span>Twiggy <b>Genie</b></span></a><span class="top-note">Good food, thoughtfully found.</span></header>
+  <main>
+    <section id="welcome" class="welcome">
+      <div class="welcome-copy"><p class="eyebrow">YOUR FOOD, YOUR WAY</p><h1>What sounds<br><em>good today?</em></h1><p class="intro">Tell Genie what you’re craving. We’ll find something that fits your taste, diet, and budget.</p>
+        <div class="welcome-card">
+          <div class="tabs"><button id="signup-tab" class="tab active">Create account</button><button id="login-tab" class="tab">Log in</button></div>
+          <form id="auth-form">
+            <label id="name-wrap">Name<input id="name" autocomplete="name" value="Guest"></label>
+            <label>Email<input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+            <label>Password<input id="password" type="password" autocomplete="current-password" minlength="8" required></label>
+            <div id="profile-fields" class="form-grid">
+              <label>City<select id="city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select></label>
+              <label>Diet<select id="diet"><option value="veg">Vegetarian</option><option value="jain">Jain</option><option value="eggetarian">Eggetarian</option><option value="nonveg">Non vegetarian</option></select></label>
+              <label class="wide">Allergies <small>comma separated</small><input id="allergens" placeholder="peanuts, dairy"></label>
+              <label>Budget ₹<input id="budget" type="number" min="1" value="500"></label>
+              <label>Delivery area<input id="address" value="City centre"></label>
+            </div>
+            <button class="primary full" type="submit" id="auth-submit">Create account</button>
+            <button class="quiet full" type="button" id="demo-button">Try a quick demo instead</button>
+            <p id="auth-error" class="error" role="alert"></p>
+          </form>
+        </div>
+      </div>
+      <div class="welcome-art" aria-hidden="true"><div class="sun"></div><div class="plate"><div class="plate-food">🥗</div></div><div class="art-note note-one">fresh finds</div><div class="art-note note-two">made for you</div><span class="leaf leaf-one">✳</span><span class="leaf leaf-two">✦</span></div>
+    </section>
+
+    <section id="app" class="app-shell hidden">
+      <div class="app-heading"><div><p class="eyebrow">YOUR PERSONAL FOOD GUIDE</p><h1>Hi there, <span id="greeting">friend</span><span class="wave"> ✨</span></h1></div><button id="logout" class="quiet">Log out</button></div>
+      <div class="workspace">
+        <section class="chat-card">
+          <div class="chat-head"><div><strong>Genie</strong><span class="online-dot"></span><p>Tell me what you’re in the mood for</p></div><div class="voice-controls"><select id="voice-language" aria-label="Voice language"><option value="en-IN">English · India</option><option value="hi-IN">हिन्दी · India</option></select><button id="mic" class="icon-button" title="Speak your request" aria-label="Speak your request">🎙</button><button id="speak-toggle" class="icon-button" title="Turn spoken replies on" aria-label="Turn spoken replies on">🔈</button></div></div>
+          <div id="messages" class="messages" aria-live="polite"><div class="bubble genie-bubble">Hey! I can help you find a meal, build your cart, and get it ready. What sounds good?</div></div>
+          <div id="trace" class="trace hidden"><span class="trace-title">GENIE IS WORKING</span><div id="trace-items"></div></div>
+          <div class="suggestions"><button class="suggestion">Something spicy under ₹300</button><button class="suggestion">Jain friendly dinner</button><button class="suggestion">Show me a quick meal</button><button class="suggestion">Order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian</button><button class="suggestion">I’m allergic to peanuts. Find me something safe.</button></div>
+          <form id="chat-form" class="composer"><textarea id="message" rows="1" placeholder="Ask Genie anything…" aria-label="Message Genie"></textarea><button class="send" type="submit" aria-label="Send message">↑</button></form>
+          <p class="chat-foot">Genie always checks your food restrictions before adding a dish.</p>
+        </section>
+        <aside class="side-panel">
+          <section class="cart-card"><div class="section-title"><div><p class="eyebrow">YOUR ORDER</p><h2>Cart <span id="cart-count" class="count">0</span></h2></div><button id="refresh-cart" class="icon-button small" title="Refresh cart">↻</button></div><div id="cart-items" class="cart-items"><p class="empty">Your cart is waiting for something delicious.</p></div><div class="cart-total"><span>Total</span><strong id="cart-total">₹0</strong></div><button id="preview-button" class="primary full" disabled>Review order</button><p class="secure-note">You’ll review every detail before ordering.</p></section>
+          <section id="preview-card" class="preview-card hidden"><p class="eyebrow">ORDER PREVIEW</p><div id="preview-content"></div><button id="confirm-button" class="primary full">Confirm order</button><button id="close-preview" class="quiet full">Keep editing</button></section>
+          <section class="profile-card"><p class="eyebrow">YOUR PREFERENCES</p><div id="profile-summary" class="profile-summary"></div><button id="edit-profile" class="quiet">Update preferences</button><hr><button id="connect-toggle" class="quiet">Connect an assistant</button><div id="connect-panel" class="connect-panel hidden"><p>Use this server from MCP Inspector or another assistant.</p><label>MCP endpoint<code id="mcp-url"></code></label><button id="show-token" class="quiet">Show my token</button><code id="token-value" class="token-value hidden"></code><ol><li>Open MCP Inspector.</li><li>Choose Streamable HTTP and paste the endpoint.</li><li>Add an Authorization header: Bearer your token.</li><li>Connect and discover the eight tools.</li></ol><button id="copy-connection" class="quiet">Copy connection details</button></div></section>
+          <div id="order-status" class="order-status hidden" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer>Thoughtfully picked, never rushed. <span>Made for your table.</span></footer>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
