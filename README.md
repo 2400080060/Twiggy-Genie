@@ -18,6 +18,10 @@ py -m uvicorn main:app --host 0.0.0.0 --port 8080 --env-file .env.local
 The dataset ZIP is read on first start. SQLite is the local default. Set `DATABASE_URL` to a PostgreSQL URL for deployment. `PORT` is used by the Docker entrypoint. Existing Groq settings are read from `.env/api_key.md` if that ignored local file exists.
 The browser app is served at `/`. Signup and login use Argon2 password hashes; the demo button creates an evaluation profile.
 
+### Create an account and log in
+
+There are no shared demo credentials. Open `/` and choose **Create account** to set your name, email, password, city, and food preferences. Log out and use **Log in** with the same email and password to test returning-user authentication. For local API checks, the signup endpoint is `POST /api/auth/signup` and login is `POST /api/auth/login`; both return a bearer token. Do not put real credentials in screenshots or commits.
+
 ## Evaluation token and MCP
 
 Create a fresh token:
