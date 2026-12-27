@@ -48,6 +48,10 @@ The smoke run uses a real MCP SDK client and a fresh token. It completes an orde
 - Voice input supports en-IN and hi-IN where the browser supports Web Speech. It fills the composer and still needs a send tap; spoken replies are optional.
 - The cart shows three recent orders and the order preview includes a rule-by-rule safety receipt. Connect assistant details are available from the profile panel.
 
+## Deployment
+
+Cloud Run deployment instructions and verified status are in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). No production URL is claimed until the service is deployed and live checks pass.
+
 ## Submission summary
 
 Twiggy Genie is a single FastAPI service backed by the supplied restaurant and dish data.
