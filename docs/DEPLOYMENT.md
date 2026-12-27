@@ -8,6 +8,6 @@
 
 ## Project deployment
 
-Vercel project `twiggy-genie` (`prj_lCBoFZDYREASYm2hR1R79RIXp7hP`) is connected to the GitHub repository and locally linked. Production `GROQ_API_KEY` is configured as a sensitive Vercel variable; its value was not displayed or decrypted. No deployment URL or deployment timestamp exists. The app is one FastAPI service with same-origin frontend, REST, chat, and MCP routes.
+Vercel project `twiggy-genie` (`prj_lCBoFZDYREASYm2hR1R79RIXp7hP`) is connected to the GitHub repository and locally linked. Production `GROQ_API_KEY` is configured as a sensitive Vercel variable; its value was not displayed or decrypted. The Neon integration is connected and supplies `DATABASE_URL` and supporting PostgreSQL variables to production, preview, and development. A local connection test using the integration environment completed `SELECT 1` successfully. No application deployment URL or deployment timestamp exists. The app is one FastAPI service with same-origin frontend, REST, chat, and MCP routes.
 
-Before deployment, configure `DATABASE_URL` (production PostgreSQL) and required app settings as Vercel environment variables/secrets. Verify MCP streaming and database initialization in Vercel's Python runtime before production. Confirm Hobby plan limits in the dashboard. Do not put secret values in source or Git, and do not place a real restaurant order during verification.
+Before deployment, verify the Vercel Python build/runtime and route handling, then confirm MCP streaming and database initialization in the deployed runtime. Confirm Hobby plan limits in the dashboard. Do not put secret values in source or Git, and do not place a real restaurant order during verification.
