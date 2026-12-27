@@ -17,7 +17,7 @@ from sqlalchemy import select
 
 from db import Conversation, SessionLocal, User
 
-GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 GROQ_BASE_URL = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
 MCP_URL = os.getenv("MCP_URL", "http://127.0.0.1:8080/mcp")
 HISTORY_LIMIT = 12
