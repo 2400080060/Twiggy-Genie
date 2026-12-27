@@ -13,7 +13,7 @@ Vercel project `twiggy-genie` (`prj_lCBoFZDYREASYm2hR1R79RIXp7hP`) is connected 
 ## Verified production deployment
 
 - GitHub repository: https://github.com/2400080060/Twiggy-Genie
-- Branch and deployed commit: `main`, `908ce6a413e44f47d8c0ccc324b977b5e0cfcf47ec1877d9a6896b7598a2154b`
+- Branch: `main`. Verified app logic commit: `908ce6a413e44f47d8c0ccc324b977b5e0cfcf47ec1877d9a6896b7598a2154b`. The documentation-only commit `01f97c07ae5cd4bb86660a2591dfae7131cc9c45d4341dff80fa6d5e2251c89d` also built to READY at 2026-12-27 16:51:48 UTC.
 - Production URL: https://twiggy-genie-phi-rust.vercel.app
 - Deployment created: 2026-12-27 16:45:22 UTC
 - Vercel deployment ID: `dpl_4Ljg5R2HUXY4zFvf5KmxactnDZcn`

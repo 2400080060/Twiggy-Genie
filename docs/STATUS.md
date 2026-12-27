@@ -1,6 +1,6 @@
 # Deployment status
 
-- GitHub: pushed to `https://github.com/2400080060/Twiggy-Genie` on `main`; production is deployed from commit `908ce6a` (the current documentation update will trigger a docs-only redeploy).
+- GitHub: pushed to `https://github.com/2400080060/Twiggy-Genie` on `main`; the app logic verified in production is from commit `908ce6a`. Follow-on documentation-only production deployments are READY.
 - Local validation before push: `py -m compileall -q .`, `node --check static/app.js`, MCP smoke tests, and Groq-stub agent tests passed. Docker image build was attempted but package installation failed after Docker build networking could not resolve `files.pythonhosted.org`.
 - Vercel setup: CLI 69.10.0 authenticated as `pavan191sai-4065`; global Codex MCP OAuth succeeded; documentation search and team listing passed.
 - Vercel project `twiggy-genie` (`prj_lCBoFZDYREASYm2hR1R79RIXp7hP`) is locally linked and connected to GitHub. Production `GROQ_API_KEY` is configured as a sensitive variable.
